@@ -24,7 +24,7 @@ Waktu setup sekitar 20–30 menit.
 2. Dari folder proyek:
 
 ```bash
-git remote add origin https://github.com/USERNAME/ssmja-website.git
+git remote add origin https://github.com/USERNAME/ssmja.com.git
 ```
 
 ```bash
@@ -40,7 +40,7 @@ Edit `admin/config.yml` baris berikut:
 ```yaml
 backend:
   name: github
-  repo: USERNAME/ssmja-website     # ← sesuaikan
+  repo: USERNAME/ssmja.com     # ← sesuaikan
   branch: main
 ```
 
