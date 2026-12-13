@@ -106,7 +106,7 @@
         listTag = tag; (list = list || []).push("<li>" + inlineMd(m[1]) + "</li>"); return;
       }
       flushL();
-      if ((m = l.match(/^(#{1,4})\s+(.*)/))) { flushP(); var h = Math.min(4, m[1].length + 1); out.push("<h" + h + ">" + inlineMd(m[2]) + "</h" + h + ">"); return; }
+      if ((m = l.match(/^(#{1,4})\s+(.*)/))) { flushP(); var h = Math.min(4, Math.max(2, m[1].length)); out.push("<h" + h + ">" + inlineMd(m[2]) + "</h" + h + ">"); return; }
       if ((m = l.match(/^>\s?(.*)/))) { flushP(); out.push("<blockquote>" + inlineMd(m[1]) + "</blockquote>"); return; }
       para.push(l);
     });

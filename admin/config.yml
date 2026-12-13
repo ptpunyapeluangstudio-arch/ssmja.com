@@ -44,7 +44,7 @@ collections:
               - { label: "Nama tokoh", name: namaTokoh, widget: string }
               - { label: "Jabatan / keahlian tokoh", name: jabatanTokoh, widget: string }
               - { label: "Slogan", name: slogan, widget: string }
-              - { label: "Nilai inti", name: nilaiInti, widget: list, field: { label: "Nilai", name: nilai, widget: string } }
+              - { label: "Nilai inti", name: nilaiInti, widget: list, collapsed: false, field: { label: "Nilai", name: nilai, widget: string } }
               - { label: "Domain", name: domain, widget: string, hint: "Tanpa https://, contoh: ssmja.com" }
               - { label: "Logo kecil (header)", name: logo, widget: image, choose_url: false }
               - { label: "Logo besar (footer & beranda)", name: logoBesar, widget: image, choose_url: false }
@@ -115,7 +115,7 @@ collections:
           - { label: "Sub-judul", name: subjudul, widget: text }
           - { label: "Teks tombol utama (WhatsApp)", name: tombolUtama, widget: string }
           - { label: "Teks tombol kedua (eBook)", name: tombolKedua, widget: string }
-          - { label: "Cocok untuk", name: cocokUntuk, widget: list, field: { label: "Target", name: item, widget: string } }
+          - { label: "Cocok untuk", name: cocokUntuk, widget: list, collapsed: false, field: { label: "Target", name: item, widget: string } }
           - label: "Keunggulan"
             name: keunggulan
             widget: list
@@ -136,7 +136,7 @@ collections:
             fields:
               - { label: "Ringkasan singkat", name: ringkas, widget: text }
               - { label: "Biografi lengkap", name: paragraf, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list, heading-three, quote], editor_components: [], hint: "Jangan mengarang pengalaman/sertifikasi. Isi hanya data yang sah." }
-              - { label: "Kompetensi", name: kompetensi, widget: list, field: { label: "Kompetensi", name: item, widget: string } }
+              - { label: "Kompetensi", name: kompetensi, widget: list, collapsed: false, field: { label: "Kompetensi", name: item, widget: string } }
               - { label: "Prinsip kerja", name: prinsipKerja, widget: text }
           - label: "Profil Perusahaan"
             name: perusahaan
@@ -144,8 +144,8 @@ collections:
             fields:
               - { label: "Ringkasan", name: ringkas, widget: text }
               - { label: "Visi", name: visi, widget: text }
-              - { label: "Misi", name: misi, widget: list, field: { label: "Misi", name: item, widget: string } }
-              - { label: "Bidang usaha", name: bidangUsaha, widget: list, field: { label: "Bidang", name: item, widget: string } }
+              - { label: "Misi", name: misi, widget: list, collapsed: false, field: { label: "Misi", name: item, widget: string } }
+              - { label: "Bidang usaha", name: bidangUsaha, widget: list, collapsed: false, field: { label: "Bidang", name: item, widget: string } }
 
       - name: faq
         label: "FAQ (Pertanyaan Umum)"
@@ -199,8 +199,8 @@ collections:
               - { label: "Ikon", name: ikon, widget: select, options: [rocket, store, growth, brand, mentor, person, strategy, handshake, target, chart, tools, book] }
               - { label: "Ringkasan (kartu)", name: ringkas, widget: string }
               - { label: "Deskripsi lengkap", name: deskripsi, widget: markdown, buttons: [bold, italic, link, bulleted-list], editor_components: [] }
-              - { label: "Manfaat", name: manfaat, widget: list, field: { label: "Manfaat", name: item, widget: string } }
-              - { label: "Ruang lingkup", name: ruangLingkup, widget: list, field: { label: "Lingkup", name: item, widget: string } }
+              - { label: "Manfaat", name: manfaat, widget: list, collapsed: false, field: { label: "Manfaat", name: item, widget: string } }
+              - { label: "Ruang lingkup", name: ruangLingkup, widget: list, collapsed: false, field: { label: "Lingkup", name: item, widget: string } }
               - { label: "Metode", name: metode, widget: string }
 
   # ------------------------------------------------------------------
@@ -212,12 +212,6 @@ collections:
         label: "Daftar eBook"
         file: content/produk.json
         fields:
-          - label: "Kategori eBook"
-            name: kategori
-            widget: list
-            collapsed: true
-            hint: "Daftar kategori. Kategori baru otomatis muncul di pilihan eBook setelah disimpan."
-            field: { label: "Kategori", name: item, widget: string }
           - label: "eBook"
             name: produk
             widget: list
@@ -242,9 +236,15 @@ collections:
               - { label: "Format", name: format, widget: string, default: "PDF" }
               - { label: "Ringkasan (kartu katalog)", name: ringkas, widget: text }
               - { label: "Deskripsi lengkap", name: deskripsi, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [] }
-              - { label: "Yang akan dipelajari", name: poin, widget: list, field: { label: "Poin", name: item, widget: string } }
-              - { label: "Daftar isi", name: daftarIsi, widget: list, field: { label: "Bab", name: item, widget: string } }
+              - { label: "Yang akan dipelajari", name: poin, widget: list, collapsed: false, field: { label: "Poin", name: item, widget: string } }
+              - { label: "Daftar isi", name: daftarIsi, widget: list, collapsed: false, field: { label: "Bab", name: item, widget: string } }
               - { label: "File preview gratis (PDF beberapa halaman)", name: preview, widget: file, required: false, choose_url: false, media_folder: /assets/ebook, public_folder: /assets/ebook, hint: "Kosongkan agar pengunjung meminta preview via WhatsApp" }
+          - label: "Kategori eBook"
+            name: kategori
+            widget: list
+            collapsed: false
+            hint: "Daftar kategori. Kategori baru otomatis muncul di pilihan eBook setelah disimpan."
+            field: { label: "Kategori", name: item, widget: string }
 
   # ------------------------------------------------------------------
   - name: blog
@@ -255,11 +255,6 @@ collections:
         label: "Daftar Artikel"
         file: content/artikel.json
         fields:
-          - label: "Kategori artikel"
-            name: kategori
-            widget: list
-            collapsed: true
-            field: { label: "Kategori", name: item, widget: string }
           - label: "Artikel"
             name: artikel
             widget: list
@@ -281,6 +276,11 @@ collections:
               - { label: "Gambar unggulan", name: gambar, widget: image, required: false, choose_url: false }
               - { label: "Ringkasan", name: ringkas, widget: text }
               - { label: "Isi artikel", name: isi, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image], hint: "Iklan otomatis disisipkan setelah paragraf ke-3 dan ke-7" }
+          - label: "Kategori artikel"
+            name: kategori
+            widget: list
+            collapsed: false
+            field: { label: "Kategori", name: item, widget: string }
 
   # ------------------------------------------------------------------
   - name: iklan
@@ -324,7 +324,7 @@ collections:
               - { label: "Harga (Rp)", name: harga, widget: number, value_type: int, min: 0, required: false, hint: "Kosongkan untuk 'Hubungi kami'" }
               - { label: "Durasi", name: durasi, widget: string }
               - { label: "Tandai populer", name: populer, widget: boolean, default: false }
-              - { label: "Fasilitas", name: fasilitas, widget: list, field: { label: "Fasilitas", name: item, widget: string } }
+              - { label: "Fasilitas", name: fasilitas, widget: list, collapsed: false, field: { label: "Fasilitas", name: item, widget: string } }
           - label: "Informasi slot (halaman Pasang Iklan)"
             name: slot
             widget: list
