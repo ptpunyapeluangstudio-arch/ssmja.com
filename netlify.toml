@@ -1,0 +1,21 @@
+# Konfigurasi Netlify: website statis tanpa proses build
+[build]
+  publish = "."
+  command = ""
+
+# Konten selalu diambil versi terbaru setelah diedit lewat dashboard
+[[headers]]
+  for = "/content/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

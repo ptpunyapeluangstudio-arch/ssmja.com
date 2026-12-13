@@ -1,0 +1,30 @@
+{
+  "diperbarui": "[ISI TANGGAL]",
+  "bagian": [
+    {
+      "id": "privasi",
+      "judul": "Kebijakan Privasi",
+      "isi": "SALAM SUKSESMULIA JAYA ABADI (\"kami\") menghargai privasi Anda. Data yang Anda berikan melalui formulir di website ini (nama, email, nomor WhatsApp, dan informasi usaha) hanya digunakan untuk memproses pesanan, menindaklanjuti permintaan konsultasi, iklan, atau kemitraan, serta mengirimkan informasi yang Anda minta.\n\nFormulir di website ini dikirim melalui WhatsApp atas tindakan Anda sendiri. Website menyimpan data keranjang dan riwayat pesanan sementara di perangkat (browser) Anda. Kami tidak menjual data pribadi Anda kepada pihak lain.\n\nWebsite ini dapat menggunakan layanan analitik (mis. Google Analytics) dan jaringan iklan pihak ketiga (mis. Google AdSense) yang dapat menggunakan cookie. Anda dapat mengatur cookie melalui pengaturan browser.\n\nUntuk permintaan akses, perubahan, atau penghapusan data, hubungi kami melalui WhatsApp."
+    },
+    {
+      "id": "syarat",
+      "judul": "Syarat & Ketentuan",
+      "isi": "- Harga eBook tercantum dalam Rupiah dan dapat berubah sewaktu-waktu. Harga yang berlaku adalah harga saat pesanan dibuat.\n- Pembayaran dilakukan melalui transfer bank ke rekening resmi yang tercantum di halaman instruksi pembayaran. Kami tidak bertanggung jawab atas transfer ke rekening lain.\n- Pesanan diproses setelah admin memverifikasi dana masuk. Konfirmasi via WhatsApp atau bukti transfer tidak otomatis dianggap sebagai pembayaran sah.\n- Pesanan yang belum dibayar melewati batas waktu pembayaran dapat dibatalkan.\n- Layanan konsultasi dan pendampingan dijalankan berdasarkan kesepakatan ruang lingkup, jadwal, dan biaya yang disetujui kedua pihak. Hasil usaha dipengaruhi banyak faktor; kami tidak menjamin hasil tertentu."
+    },
+    {
+      "id": "refund",
+      "judul": "Kebijakan Refund",
+      "isi": "Karena sifat produk digital yang dapat langsung diakses, pembelian eBook pada umumnya tidak dapat dikembalikan. Pengecualian dapat diberikan jika:\n\n- File yang diterima rusak atau tidak dapat dibuka dan kami tidak dapat menggantinya; atau\n- Terjadi pembayaran ganda untuk pesanan yang sama.\n\nAjukan permintaan melalui WhatsApp dengan menyertakan nomor pesanan paling lambat [ISI jumlah hari] hari setelah pembelian. Refund dikirim ke rekening pembeli dalam [ISI jumlah hari kerja] hari kerja setelah disetujui."
+    },
+    {
+      "id": "iklan",
+      "judul": "Kebijakan Iklan",
+      "isi": "- Seluruh materi iklan ditinjau sebelum ditayangkan. Kami berhak menolak atau meminta revisi materi yang tidak sesuai.\n- Iklan yang dilarang antara lain: konten melanggar hukum, judi, pinjaman ilegal, investasi tanpa izin, SARA, pornografi, hoaks, dan produk yang menyesatkan.\n- Iklan hanya tayang setelah materi disetujui dan pembayaran terverifikasi, sesuai jadwal dan lokasi yang disepakati.\n- Semua konten berbayar diberi label **Iklan** atau **Sponsored**.\n- Kami menyediakan laporan tayang dan klik sebatas data yang tercatat, dan tidak menjanjikan jumlah trafik, klik, atau penjualan tertentu.\n- Perubahan materi pada iklan yang sedang tayang memerlukan persetujuan admin."
+    },
+    {
+      "id": "produk-digital",
+      "judul": "Kebijakan Penggunaan Produk Digital",
+      "isi": "- eBook dilisensikan untuk penggunaan pribadi pembeli.\n- Dilarang menyalin, membagikan, menjual kembali, atau mendistribusikan ulang eBook, sebagian atau seluruhnya, tanpa izin tertulis.\n- Hak cipta isi eBook dimiliki oleh penulis dan/atau SALAM SUKSESMULIA JAYA ABADI.\n- Pelanggaran dapat mengakibatkan pencabutan akses dan tindakan sesuai hukum yang berlaku."
+    }
+  ]
+}

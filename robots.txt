@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /checkout.html
+Disallow: /admin/
+Sitemap: https://ssmja.com/sitemap.xml

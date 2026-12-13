@@ -1,0 +1,92 @@
+{
+  "kategori": [
+    "Business & Entrepreneurship",
+    "UMKM Development",
+    "Personal Branding",
+    "Digital Marketing",
+    "Leadership & Management",
+    "Personal Development",
+    "AI & Productivity",
+    "Business Strategy"
+  ],
+  "produk": [
+    {
+      "id": "contoh-ebook-umkm",
+      "tampil": true,
+      "contoh": true,
+      "unggulan": true,
+      "judul": "[CONTOH] Panduan Naik Kelas UMKM",
+      "kategori": "UMKM Development",
+      "penulis": "Abby Puttra Pratama",
+      "cover": "",
+      "harga": 149000,
+      "hargaPromo": 99000,
+      "halaman": 0,
+      "format": "PDF",
+      "ringkas": "Contoh deskripsi singkat eBook. Ganti dengan ringkasan eBook yang sebenarnya.",
+      "deskripsi": "Ini adalah produk contoh untuk menunjukkan tampilan toko. Ganti judul, harga, dan isi sesuai eBook yang akan dijual.",
+      "poin": [
+        "Poin pembelajaran 1",
+        "Poin pembelajaran 2",
+        "Poin pembelajaran 3"
+      ],
+      "daftarIsi": [
+        "Bab 1 — ...",
+        "Bab 2 — ...",
+        "Bab 3 — ..."
+      ],
+      "preview": ""
+    },
+    {
+      "id": "contoh-ebook-mindset",
+      "tampil": true,
+      "contoh": true,
+      "unggulan": true,
+      "judul": "[CONTOH] Mindset Entrepreneur",
+      "kategori": "Business & Entrepreneurship",
+      "penulis": "Abby Puttra Pratama",
+      "cover": "",
+      "harga": 129000,
+      "hargaPromo": 79000,
+      "halaman": 0,
+      "format": "PDF",
+      "ringkas": "Contoh deskripsi singkat eBook. Ganti dengan ringkasan eBook yang sebenarnya.",
+      "deskripsi": "Ini adalah produk contoh untuk menunjukkan tampilan toko.",
+      "poin": [
+        "Poin pembelajaran 1",
+        "Poin pembelajaran 2",
+        "Poin pembelajaran 3"
+      ],
+      "daftarIsi": [
+        "Bab 1 — ...",
+        "Bab 2 — ..."
+      ],
+      "preview": ""
+    },
+    {
+      "id": "contoh-ebook-produktif",
+      "tampil": true,
+      "contoh": true,
+      "unggulan": true,
+      "judul": "[CONTOH] Produktif & Terarah",
+      "kategori": "Personal Development",
+      "penulis": "Abby Puttra Pratama",
+      "cover": "",
+      "harga": 99000,
+      "hargaPromo": null,
+      "halaman": 0,
+      "format": "PDF",
+      "ringkas": "Contoh deskripsi singkat eBook. Ganti dengan ringkasan eBook yang sebenarnya.",
+      "deskripsi": "Ini adalah produk contoh untuk menunjukkan tampilan toko.",
+      "poin": [
+        "Poin pembelajaran 1",
+        "Poin pembelajaran 2"
+      ],
+      "daftarIsi": [
+        "Bab 1 — ...",
+        "Bab 2 — ..."
+      ],
+      "preview": ""
+    }
+  ]
+}

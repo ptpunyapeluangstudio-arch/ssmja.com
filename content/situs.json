@@ -1,0 +1,56 @@
+{
+  "identitas": {
+    "namaBrand": "SALAM SUKSESMULIA JAYA ABADI",
+    "singkatan": "SSMJA",
+    "namaTokoh": "Abby Puttra Pratama",
+    "jabatanTokoh": "Entrepreneur • Business & UMKM Consultant • Personal Development Mentor",
+    "slogan": "Building Sustainable Business Through Trust, Integrity & Impact",
+    "nilaiInti": [
+      "Integritas",
+      "Kepercayaan",
+      "Profesionalisme",
+      "Kebermanfaatan"
+    ],
+    "domain": "ssmja.com",
+    "logo": "assets/img/logo-ssm.jpg",
+    "logoBesar": "assets/img/logo-banner.jpg",
+    "fotoTokoh": "assets/img/foto-abby.jpg"
+  },
+  "kontak": {
+    "whatsapp": "6281233359094",
+    "whatsappTampil": "0812-3335-9094",
+    "email": "[ISI EMAIL BISNIS]",
+    "alamat": "",
+    "jamOperasional": "Senin – Sabtu, 09.00 – 17.00 WIB",
+    "sosmed": {
+      "instagram": "",
+      "facebook": "",
+      "youtube": "",
+      "tiktok": "",
+      "linkedin": ""
+    }
+  },
+  "pembayaran": {
+    "rekening": [
+      {
+        "bank": "[ISI NAMA BANK]",
+        "nomor": "[ISI NOMOR REKENING]",
+        "atasNama": "[ISI NAMA PEMILIK REKENING]"
+      }
+    ],
+    "pakaiKodeUnik": true,
+    "batasBayarJam": 24,
+    "awalanPesanan": "SSM"
+  },
+  "pesanWA": {
+    "umum": "Halo SSMJA, saya ingin bertanya tentang layanan Anda.",
+    "konsultasi": "Halo SSMJA, saya ingin Diskusi Awal GRATIS untuk konsultasi bisnis/UMKM.",
+    "produk": "Halo SSMJA, saya ingin bertanya tentang eBook di website.",
+    "iklan": "Halo SSMJA, saya tertarik memasang iklan di website ssmja.com.",
+    "kemitraan": "Halo SSMJA, saya ingin mengajukan kerja sama/kemitraan."
+  },
+  "integrasi": {
+    "googleAnalyticsId": "",
+    "adsenseClient": ""
+  }
+}

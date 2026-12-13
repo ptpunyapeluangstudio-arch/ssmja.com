@@ -1,0 +1,31 @@
+{
+  "tokoh": {
+    "ringkas": "Abby Puttra Pratama adalah entrepreneur, konsultan bisnis & UMKM, serta mentor pengembangan diri yang mendampingi pelaku usaha untuk membangun bisnis yang berkelanjutan.",
+    "paragraf": "[ISI biografi lengkap: latar belakang, perjalanan usaha, dan fokus pendampingan.]\n\n[ISI pengalaman dan kompetensi yang dapat dibuktikan.]",
+    "kompetensi": [
+      "Entrepreneurship",
+      "Business Consulting",
+      "Business Development",
+      "Pengembangan UMKM",
+      "Personal Development"
+    ],
+    "prinsipKerja": "[ISI filosofi atau prinsip kerja]"
+  },
+  "perusahaan": {
+    "ringkas": "SALAM SUKSESMULIA JAYA ABADI (SSMJA) adalah brand yang bergerak di bidang konsultasi bisnis, pendampingan UMKM, dan pengembangan diri.",
+    "visi": "[ISI VISI SSMJA]",
+    "misi": [
+      "[ISI MISI 1]",
+      "[ISI MISI 2]",
+      "[ISI MISI 3]"
+    ],
+    "bidangUsaha": [
+      "Konsultasi Bisnis",
+      "Pengembangan Bisnis",
+      "UMKM",
+      "Pengembangan Diri",
+      "Produk Digital",
+      "Periklanan Digital"
+    ]
+  }
+}

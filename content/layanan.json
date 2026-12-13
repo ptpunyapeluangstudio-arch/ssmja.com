@@ -1,0 +1,164 @@
+{
+  "layanan": [
+    {
+      "id": "entrepreneurship",
+      "tampil": true,
+      "unggulan": true,
+      "ikon": "rocket",
+      "judul": "Entrepreneurship",
+      "ringkas": "Membangun mindset & strategi kewirausahaan.",
+      "deskripsi": "Pendampingan bagi calon dan pelaku usaha untuk membangun pola pikir wirausaha, memvalidasi ide, dan menyusun strategi awal usaha secara terarah.",
+      "manfaat": [
+        "Mindset wirausaha yang kuat",
+        "Ide usaha tervalidasi",
+        "Rencana langkah awal yang jelas"
+      ],
+      "ruangLingkup": [
+        "Pemetaan ide dan peluang",
+        "Model bisnis sederhana",
+        "Rencana aksi 90 hari"
+      ],
+      "metode": "Sesi online (Zoom/Google Meet) atau tatap muka"
+    },
+    {
+      "id": "pendampingan-umkm",
+      "tampil": true,
+      "unggulan": true,
+      "ikon": "store",
+      "judul": "Bisnis & UMKM",
+      "ringkas": "Pengembangan usaha, pemasaran, branding & omzet.",
+      "deskripsi": "Pendampingan UMKM untuk merapikan operasional, memperkuat pemasaran dan branding, serta menyusun strategi peningkatan omzet.",
+      "manfaat": [
+        "Operasional lebih rapi",
+        "Pemasaran lebih terarah",
+        "Strategi peningkatan omzet"
+      ],
+      "ruangLingkup": [
+        "Diagnosis kondisi usaha",
+        "Strategi pemasaran & branding",
+        "Pendampingan implementasi"
+      ],
+      "metode": "Sesi online atau tatap muka, dapat berkelanjutan"
+    },
+    {
+      "id": "business-development",
+      "tampil": true,
+      "unggulan": true,
+      "ikon": "growth",
+      "judul": "Business Development",
+      "ringkas": "Strategi pertumbuhan, inovasi & kemitraan.",
+      "deskripsi": "Penyusunan strategi pertumbuhan bisnis melalui inovasi produk, perluasan pasar, dan pengembangan kemitraan.",
+      "manfaat": [
+        "Peta pertumbuhan bisnis",
+        "Peluang pasar baru",
+        "Strategi kemitraan"
+      ],
+      "ruangLingkup": [
+        "Analisis pasar & kompetitor",
+        "Rencana pengembangan",
+        "Strategi kemitraan"
+      ],
+      "metode": "Workshop dan sesi strategi"
+    },
+    {
+      "id": "branding-marketing",
+      "tampil": true,
+      "unggulan": true,
+      "ikon": "brand",
+      "judul": "Branding & Marketing",
+      "ringkas": "Identitas merek dan pemasaran yang konsisten.",
+      "deskripsi": "Membantu usaha membangun identitas merek yang kuat dan strategi pemasaran (online maupun offline) yang konsisten.",
+      "manfaat": [
+        "Positioning merek yang jelas",
+        "Pesan pemasaran konsisten",
+        "Rencana konten & promosi"
+      ],
+      "ruangLingkup": [
+        "Audit merek",
+        "Strategi positioning",
+        "Rencana pemasaran"
+      ],
+      "metode": "Sesi online atau tatap muka"
+    },
+    {
+      "id": "business-mentoring",
+      "tampil": true,
+      "unggulan": true,
+      "ikon": "mentor",
+      "judul": "Business Mentoring",
+      "ringkas": "Pendampingan langsung & solusi praktis sesuai kebutuhan usaha.",
+      "deskripsi": "Mentoring rutin untuk pemilik usaha dengan pembahasan masalah nyata dan solusi praktis yang dapat langsung dijalankan.",
+      "manfaat": [
+        "Teman diskusi strategis",
+        "Solusi praktis per masalah",
+        "Akuntabilitas eksekusi"
+      ],
+      "ruangLingkup": [
+        "Sesi mentoring berkala",
+        "Evaluasi progres",
+        "Rekomendasi tindak lanjut"
+      ],
+      "metode": "Sesi berkala online/tatap muka"
+    },
+    {
+      "id": "personal-development",
+      "tampil": true,
+      "unggulan": true,
+      "ikon": "person",
+      "judul": "Pengembangan Diri",
+      "ringkas": "Produktivitas, motivasi, kepemimpinan & manajemen diri.",
+      "deskripsi": "Program pengembangan diri untuk meningkatkan produktivitas, kepemimpinan, dan manajemen diri bagi pelaku usaha maupun profesional.",
+      "manfaat": [
+        "Produktivitas meningkat",
+        "Kepemimpinan lebih matang",
+        "Manajemen diri lebih baik"
+      ],
+      "ruangLingkup": [
+        "Pemetaan potensi diri",
+        "Rencana pengembangan",
+        "Coaching berkala"
+      ],
+      "metode": "Sesi personal atau kelompok"
+    },
+    {
+      "id": "business-growth-strategy",
+      "tampil": true,
+      "unggulan": false,
+      "ikon": "strategy",
+      "judul": "Business Growth Strategy",
+      "ringkas": "Rencana pertumbuhan bisnis yang terukur.",
+      "deskripsi": "Penyusunan strategi pertumbuhan dengan target dan indikator yang terukur, disesuaikan dengan kapasitas usaha.",
+      "manfaat": [
+        "Target pertumbuhan terukur",
+        "Prioritas yang jelas",
+        "Indikator evaluasi"
+      ],
+      "ruangLingkup": [
+        "Penetapan target",
+        "Roadmap pertumbuhan",
+        "Indikator kinerja"
+      ],
+      "metode": "Workshop strategi"
+    },
+    {
+      "id": "strategic-partnership",
+      "tampil": true,
+      "unggulan": false,
+      "ikon": "handshake",
+      "judul": "Strategic Partnership",
+      "ringkas": "Membangun kemitraan strategis yang saling menguntungkan.",
+      "deskripsi": "Pendampingan dalam mengidentifikasi, menjajaki, dan membangun kemitraan bisnis yang strategis.",
+      "manfaat": [
+        "Mitra yang tepat",
+        "Skema kerja sama jelas",
+        "Jaringan bisnis lebih luas"
+      ],
+      "ruangLingkup": [
+        "Pemetaan calon mitra",
+        "Penyusunan skema kerja sama",
+        "Pendampingan negosiasi"
+      ],
+      "metode": "Sesi online atau tatap muka"
+    }
+  ]
+}

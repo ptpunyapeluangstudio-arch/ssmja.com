@@ -1,0 +1,24 @@
+{
+  "faq": [
+    {
+      "pertanyaan": "Bagaimana cara membeli eBook?",
+      "jawaban": "Pilih eBook, isi data di halaman checkout, lalu transfer sesuai total yang tertera. Setelah itu tekan tombol Konfirmasi via WhatsApp dan kirim bukti transfer."
+    },
+    {
+      "pertanyaan": "Kapan eBook saya terima?",
+      "jawaban": "Setelah admin memverifikasi dana masuk, tautan unduhan dikirim ke WhatsApp dan email Anda pada jam operasional."
+    },
+    {
+      "pertanyaan": "Apakah Diskusi Awal benar-benar gratis?",
+      "jawaban": "Ya. Diskusi awal dilakukan via WhatsApp untuk memahami kebutuhan Anda sebelum menentukan layanan yang sesuai."
+    },
+    {
+      "pertanyaan": "Apakah konsultasi bisa dilakukan online?",
+      "jawaban": "Bisa. Sesi dapat dilakukan online (Zoom/Google Meet) maupun tatap muka sesuai kesepakatan."
+    },
+    {
+      "pertanyaan": "Bagaimana cara memasang iklan?",
+      "jawaban": "Buka halaman Pasang Iklan, pilih paket, isi formulir, lalu kirim via WhatsApp. Materi iklan ditinjau admin sebelum pembayaran dan penayangan."
+    }
+  ]
+}
