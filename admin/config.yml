@@ -249,7 +249,7 @@ collections:
               - { label: "Deskripsi lengkap", name: deskripsi, widget: markdown, buttons: [bold, italic, link, bulleted-list, numbered-list], editor_components: [] }
               - { label: "Yang akan dipelajari", name: poin, widget: list, collapsed: false, field: { label: "Poin", name: item, widget: string } }
               - { label: "Daftar isi", name: daftarIsi, widget: list, collapsed: false, field: { label: "Bab", name: item, widget: string } }
-              - { label: "File preview gratis (PDF beberapa halaman)", name: preview, widget: file, required: false, choose_url: false, media_folder: /assets/ebook, public_folder: /assets/ebook, hint: "Kosongkan agar pengunjung meminta preview via WhatsApp" }
+              - { label: "File preview gratis (PDF beberapa halaman)", name: preview, widget: file, required: false, choose_url: false, media_folder: /assets/ebook, public_folder: /assets/ebook, hint: "Kosongkan agar pengunjung meminta preview via WhatsApp. Untuk eBook GRATIS: isi harga 0 dan unggah file lengkapnya di sini" }
           - label: "Kategori eBook"
             name: kategori
             widget: list

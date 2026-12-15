@@ -11,6 +11,45 @@
   ],
   "produk": [
     {
+      "id": "ebook-gratis-7-pondasi-usaha",
+      "tampil": true,
+      "contoh": false,
+      "unggulan": true,
+      "judul": "7 Pondasi Usaha yang Siap Bertumbuh",
+      "kategori": "UMKM Development",
+      "penulis": "Abby Puttra Pratama",
+      "cover": "/assets/img/uploads/cover-7-pondasi-usaha.jpg",
+      "harga": 0,
+      "hargaPromo": null,
+      "halaman": 12,
+      "format": "PDF",
+      "ringkas": "eBook gratis: panduan praktis menata usaha—tujuan, pelanggan, keuangan, harga jual, proses kerja, kepercayaan, dan evaluasi rutin.",
+      "deskripsi": "Banyak usaha kecil berjalan dengan semangat besar, tetapi tanpa pondasi yang tertata: keuntungan tidak jelas, uang usaha bercampur dengan uang pribadi, dan semua pekerjaan bergantung pada pemilik.\n\neBook gratis ini membahas **tujuh pondasi dasar** yang bisa Anda periksa dan perbaiki satu per satu. Setiap bab dilengkapi **Langkah Aksi** yang bisa langsung dikerjakan, dan di bagian akhir tersedia **Lembar Cek Kesiapan Usaha** untuk mengukur kondisi usaha Anda saat ini.\n\nCocok untuk pelaku UMKM, calon wirausaha, dan pemilik usaha yang ingin usahanya lebih rapi dan siap bertumbuh.",
+      "poin": [
+        "Menetapkan tujuan usaha dan target yang terukur",
+        "Mengenali pelanggan utama dan alasan mereka membeli",
+        "Memisahkan uang usaha dan uang pribadi, serta mencatat keuangan sederhana",
+        "Menghitung harga jual dari harga pokok dan margin",
+        "Menyusun SOP sederhana agar usaha tidak bergantung pada pemilik",
+        "Membangun kepercayaan dan kehadiran online yang konsisten",
+        "Melakukan evaluasi bulanan dan menentukan langkah perbaikan"
+      ],
+      "daftarIsi": [
+        "Pengantar",
+        "Pondasi 01 — Tujuan Usaha yang Jelas",
+        "Pondasi 02 — Kenali Pelanggan dan Masalahnya",
+        "Pondasi 03 — Pisahkan Uang Usaha dan Uang Pribadi",
+        "Pondasi 04 — Hitung Harga Jual dengan Benar",
+        "Pondasi 05 — Rapikan Proses Kerja",
+        "Pondasi 06 — Bangun Kepercayaan dan Kehadiran Online",
+        "Pondasi 07 — Evaluasi Rutin dan Langkah Bertumbuh",
+        "Lembar Cek Kesiapan Usaha",
+        "Penutup & Langkah Selanjutnya"
+      ],
+      "preview": "/assets/ebook/ebook-gratis-7-pondasi-usaha-ssmja.pdf",
+      "mayarLink": ""
+    },
+    {
       "id": "contoh-ebook-umkm",
       "tampil": false,
       "contoh": true,
