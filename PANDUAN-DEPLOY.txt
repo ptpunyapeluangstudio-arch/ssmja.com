@@ -1,0 +1,220 @@
+PANDUAN DEPLOY: HOSTING CPANEL + DOMAIN SSMJA.COM
+=================================================
+
+Panduan ini memasang website SSMJA di hosting cPanel client dan mengaktifkan upload
+otomatis, supaya hasil edit client di ssmja.com/admin langsung tampil di website.
+
+Gambaran alurnya:
+
+    Client edit di /admin ──► commit ke GitHub ──► GitHub Actions: upload FTP ──► ssmja.com
+                              (login via OAuth Netlify)                            (hosting cPanel)
+
+Data proyek:
+  - Repository GitHub : https://github.com/ptpunyapeluangstudio-arch/ssmja.com
+  - Project Netlify   : ssmja-com (https://ssmja-com.netlify.app), hanya untuk login dashboard
+  - Workflow upload   : "Upload ke Hosting" (tab Actions di GitHub)
+
+Perkiraan waktu: 30–45 menit, ditambah waktu tunggu DNS jika domain belum mengarah ke hosting.
+
+LANGKAH 1: PASTIKAN DOMAIN MENGARAH KE HOSTING
+----------------------------------------------
+
+1. Login ke cPanel hosting client. Di halaman depan (General Information), lihat
+   Primary Domain. Harus ssmja.com.
+2. Buka http://ssmja.com di browser:
+   - Jika muncul halaman hosting/cPanel default atau website lama, domain SUDAH mengarah
+     ke hosting. Lanjut ke Langkah 2.
+   - Jika tidak bisa dibuka, atur domain di tempat membelinya:
+       a. Cara termudah: ganti Nameserver domain ke nameserver hosting
+          (lihat email aktivasi hosting, contoh ns1.namahosting.com dan ns2.namahosting.com).
+       b. Atau tambahkan A record @ dan www ke IP server hosting (lihat Shared IP Address
+          di cPanel).
+       Tunggu 1–24 jam sampai domain aktif.
+
+CATATAN: Jika domain sebelumnya diarahkan ke Netlify (A record 75.2.60.5 atau CNAME ke
+         ssmja-com.netlify.app), hapus record itu dan arahkan ke IP hosting.
+
+LANGKAH 2: BACKUP WEBSITE LAMA (JIKA ADA)
+-----------------------------------------
+
+Lewati langkah ini jika public_html masih kosong atau hanya berisi halaman default hosting.
+
+1. cPanel → Files → Backup (atau Backup Wizard):
+   - Download a Home Directory Backup, simpan file .tar.gz di komputer Anda.
+   - Jika website lama memakai database (mis. WordPress), di bagian Download a MySQL
+     Database Backup, klik nama database lalu simpan.
+2. Jika hosting memakai fitur backup lain (JetBackup, Softaculous), backup lewat fitur itu
+   juga boleh.
+
+LANGKAH 3: BUAT AKUN FTP KHUSUS UNTUK UPLOAD OTOMATIS
+-----------------------------------------------------
+
+1. Di cPanel buka Files → FTP Accounts.
+2. Isi form Add FTP Account:
+   - Log In: deploy (hasilnya deploy@ssmja.com)
+   - Password: klik Password Generator, lalu salin dan simpan di tempat aman
+   - Directory: hapus isian otomatis, lalu isi public_html
+   - Quota: Unlimited
+3. Klik Create FTP Account.
+4. Di daftar FTP Accounts, klik Configure FTP Client pada akun deploy. Catat
+   FTP Server (biasanya ftp.ssmja.com) dan Port (biasanya 21).
+
+CATATAN: Akun ini hanya bisa mengakses public_html, jadi lebih aman daripada akun cPanel utama.
+
+LANGKAH 4: SIMPAN DATA FTP DI GITHUB (SECRETS)
+----------------------------------------------
+
+1. Buka https://github.com/ptpunyapeluangstudio-arch/ssmja.com
+2. Settings → Secrets and variables → Actions.
+3. Di tab Secrets, klik New repository secret tiga kali:
+
+- FTP_SERVER: ftp.ssmja.com (sesuai Langkah 3)
+- FTP_USERNAME: deploy@ssmja.com
+- FTP_PASSWORD: password akun FTP
+
+4. (Opsional) Di tab Variables, isi bila perlu:
+   - FTP_PROTOCOL = ftp, hanya jika nanti upload gagal karena hosting tidak mendukung FTPS.
+   - FTP_PORT diisi bila port FTP bukan 21.
+   - FTP_SERVER_DIR = public_html/, hanya jika di Langkah 3 direktori akun FTP bukan
+     public_html (misalnya Anda memakai akun FTP utama).
+
+CATATAN: Jangan kirim password FTP lewat chat/WhatsApp. Cukup simpan di GitHub Secrets.
+
+LANGKAH 5: KOSONGKAN PUBLIC_HTML
+--------------------------------
+
+1. cPanel → File Manager → buka public_html.
+2. Klik Settings (kanan atas), lalu centang Show Hidden Files (dotfiles) dan klik Save.
+3. Jika ada website lama: klik + Folder dan buat folder baru di home (di luar public_html),
+   misalnya /home/USER/web-lama. Lalu di public_html klik Select All → Move, tujuan /web-lama.
+   Jika hanya ada halaman default hosting (mis. index.php, default.html): hapus saja.
+4. Jangan pindahkan/hapus folder milik hosting: .well-known (SSL) dan cgi-bin.
+
+CATATAN: Mulai langkah ini sampai Langkah 6 selesai (±5 menit), website akan kosong sementara.
+         Lakukan di jam sepi.
+
+LANGKAH 6: UPLOAD PERTAMA
+-------------------------
+
+Cara otomatis (disarankan)
+1. Di GitHub buka tab Actions → pilih Upload ke Hosting (menu kiri).
+2. Klik Run workflow → branch main → Run workflow.
+3. Tunggu sampai tanda hijau ✅ (±1–3 menit; upload pertama paling lama).
+4. Klik job-nya dan pastikan langkah Upload via FTP benar-benar berjalan (bukan dilewati).
+   Jika ada peringatan "FTP_SERVER belum diisi", ulangi Langkah 4.
+5. Jika merah ❌, klik job-nya untuk melihat pesan error, lalu cek bagian Masalah umum.
+
+Cara manual (cadangan)
+1. Upload ssmja-upload-public_html.zip ke public_html lewat File Manager → Upload.
+2. Klik kanan file zip → Extract → ke /public_html.
+3. Pastikan index.html dan .htaccess ada langsung di public_html (bukan di subfolder),
+   lalu hapus file zip-nya.
+
+CATATAN: Setelah upload otomatis aktif, upload manual tidak diperlukan lagi.
+
+LANGKAH 7: AKTIFKAN SSL (HTTPS)
+-------------------------------
+
+1. cPanel → Security → SSL/TLS Status.
+2. Pastikan ssmja.com dan www.ssmja.com berstatus hijau (AutoSSL).
+   Jika belum, klik Run AutoSSL. Jika domain baru diarahkan, AutoSSL bisa butuh beberapa jam.
+3. File .htaccess sudah otomatis mengarahkan http:// ke https:// dan www ke tanpa www.
+
+LANGKAH 8: CEK WEBSITE
+----------------------
+
+Buka di browser (sebaiknya mode Incognito):
+
+[ ] https://ssmja.com menampilkan website SSMJA (foto Abby, warna navy-emas)
+[ ] http://www.ssmja.com diarahkan ke https://ssmja.com
+[ ] https://ssmja.com/halaman-ngawur menampilkan halaman 404 SSMJA
+[ ] Menu Tentang, Layanan, eBook, Pasang Iklan, Artikel, Kontak terbuka normal
+[ ] eBook → Beli Sekarang → isi data → Buat Pesanan → tombol Konfirmasi via WhatsApp
+    membuka WhatsApp dengan nomor pesanan dan total
+[ ] Tombol WhatsApp hijau (kanan bawah) membuka chat ke 0812-3335-9094
+[ ] Email @ssmja.com di hosting (jika ada) masih bisa menerima email
+
+Jika website lama masih muncul: hapus cache browser. Jika hosting memakai LiteSpeed Cache
+atau Cloudflare, lakukan Purge All.
+
+LANGKAH 9: AKTIFKAN DASHBOARD ADMIN UNTUK CLIENT
+------------------------------------------------
+
+Login ke /admin memakai akun GitHub melalui layanan OAuth Netlify.
+Jangan hapus project Netlify ssmja-com, karena layanan login ini membutuhkannya.
+
+1. Buat (atau perbarui) GitHub OAuth App:
+   GitHub → foto profil → Settings → Developer settings → OAuth Apps
+   - Jika belum ada: New OAuth App, nama SSMJA Admin.
+   - Homepage URL: https://ssmja.com
+   - Authorization callback URL: https://api.netlify.com/auth/done
+   - Klik Register application / Update application.
+   - Salin Client ID. Klik Generate a new client secret dan salin secret-nya
+     (hanya tampil sekali).
+2. Pasang provider GitHub di Netlify:
+   Netlify → project ssmja-com → Project configuration → Access & security → OAuth.
+   Di Authentication providers klik Install provider → GitHub → tempel Client ID & Secret
+   → Install. GitHub harus tercantum di daftar.
+3. Undang client ke repository:
+   - Client membuat akun gratis di https://github.com/signup (pakai email bisnis).
+   - Anda buka repo → Settings → Collaborators → Add people, masukkan username/email client,
+     pilih Write.
+   - Client membuka email undangan dari GitHub lalu klik Accept invitation.
+4. Uji login: buka https://ssmja.com/admin, klik Login with GitHub, lalu
+   Authorize. Dashboard harus muncul.
+5. Uji edit: Pengaturan Website → Identitas, Kontak & Pembayaran → Kontak, ubah Jam
+   operasional sedikit, lalu klik Publish → Publish now. Cek tab Actions di GitHub:
+   workflow Upload ke Hosting harus berjalan dan hijau. Setelah 1–3 menit, refresh website.
+
+Setelah itu, berikan file PANDUAN-EDIT.md kepada client.
+
+LANGKAH 10: LENGKAPI DATA SEBELUM WEBSITE DIPROMOSIKAN
+------------------------------------------------------
+
+Lewat dashboard /admin, ganti semua teks bertanda [ISI ...] (tampil kotak kuning di website):
+
+[ ] Rekening bank (Pengaturan Website → Identitas, Kontak & Pembayaran → Pembayaran)
+[ ] Email bisnis (bagian Kontak)
+[ ] Biografi, prinsip kerja, visi & misi (Pengaturan Website → Halaman Tentang)
+[ ] eBook asli; hapus 3 produk [CONTOH] (menu eBook)
+[ ] Durasi & harga paket iklan (menu Iklan → Paket iklan)
+[ ] Tanggal dan jumlah hari refund (Pengaturan Website → Kebijakan & Ketentuan)
+[ ] Daftarkan https://ssmja.com/sitemap.xml di Google Search Console
+
+LANGKAH 11: BERSIH-BERSIH (SETELAH 1–2 MINGGU STABIL)
+-----------------------------------------------------
+
+- Jika ada website lama: hapus folder web-lama dan database lama (cPanel → MySQL Databases),
+  setelah memastikan backup Langkah 2 tersimpan aman.
+- Netlify tetap dibiarkan untuk login dashboard. Deploy di Netlify (ssmja-com.netlify.app)
+  boleh tetap aktif sebagai cadangan/preview.
+
+MASALAH UMUM
+------------
+
+- Actions error ECONNREFUSED / Timeout: FTP_SERVER atau port salah. Cek Configure FTP Client
+  di cPanel. Beberapa hosting memakai nama server seperti srvXX.namahosting.com. Jika tetap
+  timeout, hosting mungkin memblokir FTP dari luar negeri (server GitHub); minta support
+  hosting membuka akses FTP.
+- Actions error terkait TLS/SSL/AUTH TLS: Hosting tidak mendukung FTPS. Tambahkan Variable
+  FTP_PROTOCOL = ftp
+- Actions error 530 Login authentication failed: Username/password salah. Username FTP
+  biasanya lengkap: deploy@ssmja.com
+- File masuk ke public_html/public_html/: Direktori akun FTP sudah public_html. Hapus Variable
+  FTP_SERVER_DIR
+- Website kosong / muncul kotak merah "tidak dapat memuat konten": Folder content/ belum
+  ter-upload. Tunggu Actions hijau atau cek isi public_html/content/
+- Website tampil tanpa gaya/CSS: Upload belum selesai atau cache. Tunggu Actions hijau, lalu
+  refresh (Ctrl+F5)
+- Error 500 setelah upload: Modul Apache tertentu dinonaktifkan hosting. Hubungi support
+  hosting, atau hapus sementara blok <IfModule mod_headers.c> di .htaccess
+- /admin: popup api.netlify.com/auth menampilkan "Not Found": Provider GitHub belum terpasang
+  di Netlify project ssmja-com (Langkah 9 no. 2), atau terpasang di project lain
+- /admin: popup tertutup / login gagal: Client ID/Secret salah, atau Callback URL di OAuth App
+  bukan persis https://api.netlify.com/auth/done. Jika "Visitor access" Netlify aktif,
+  matikan proteksinya
+- /admin: "Your GitHub user account does not have access" / tidak bisa menyimpan: Akun
+  GitHub client belum menerima undangan collaborator (akses Write)
+- Edit di /admin tidak muncul di website: Cek tab Actions di GitHub: apakah workflow berjalan
+  dan hijau, lalu purge cache
+- Workflow selesai dengan peringatan "FTP_SERVER belum diisi": Secrets di Langkah 4 belum diisi

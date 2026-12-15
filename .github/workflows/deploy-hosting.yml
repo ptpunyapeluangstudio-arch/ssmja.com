@@ -8,8 +8,10 @@
 #                     FTP_USERNAME  contoh: deploy@ssmja.com
 #                     FTP_PASSWORD
 #   Variables (opsional):
-#                     FTP_SERVER_DIR  default: ./public_html/
-#                     FTP_PROTOCOL    default: ftps  (ganti "ftp" jika gagal)
+#                     FTP_PROTOCOL    default: ftps  (isi "ftp" jika hosting tidak mendukung FTPS)
+#                     FTP_PORT        default: 21
+#                     FTP_SERVER_DIR  default: ./  (folder akun FTP = public_html).
+#                                     Isi "public_html/" jika memakai akun FTP utama.
 # =====================================================================
 name: Upload ke Hosting
 
@@ -50,10 +52,12 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
-          server-dir: ${{ vars.FTP_SERVER_DIR || './public_html/' }}
+          port: ${{ vars.FTP_PORT || 21 }}
+          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
           exclude: |
             **/.git*
             **/.git*/**
             .github/**
             netlify.toml
             *.md
+            PANDUAN-*.txt

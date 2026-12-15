@@ -2,11 +2,19 @@
 #  Pengaturan server Apache (hosting cPanel). Diabaikan oleh Netlify.
 # =====================================================================
 
-# Paksa HTTPS
 RewriteEngine On
+
+# www.ssmja.com -> ssmja.com
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+# Paksa HTTPS
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Halaman tidak ditemukan
+ErrorDocument 404 /404.html
 
 # Jenis file
 AddType application/json .json
@@ -32,6 +40,6 @@ Options -Indexes
 </IfModule>
 
 # Sembunyikan file catatan proyek & status upload
-<FilesMatch "^(\.ftp-deploy-sync-state\.json|.*\.md)$">
+<FilesMatch "^(\.ftp-deploy-sync-state\.json|.*\.md|PANDUAN-.*\.txt)$">
   Require all denied
 </FilesMatch>

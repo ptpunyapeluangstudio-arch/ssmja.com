@@ -951,6 +951,16 @@
     if (location.hash) { var target = $(location.hash); if (target) setTimeout(function () { target.scrollIntoView(); }, 50); }
   };
 
+  PAGES.notfound = function (app) {
+    setMeta("Halaman Tidak Ditemukan", "");
+    app.innerHTML = '<section class="bg-navy page-hero" style="padding:96px 0"><div class="wrap">' +
+      '<div class="gold-text" style="font-family:var(--font-head);font-weight:800;font-size:clamp(4rem,12vw,7rem);line-height:1">404</div>' +
+      "<h1>Halaman Tidak Ditemukan</h1><p>Halaman yang Anda cari mungkin sudah dipindahkan atau alamatnya salah ketik.</p>" +
+      '<div class="hero-ctas" style="justify-content:center;margin-top:28px"><a class="btn btn-gold" href="index.html">Ke Beranda</a>' +
+      '<a class="btn btn-outline" target="_blank" rel="noopener" href="' + waLink(S.pesanWA.umum) + '">' + WA_SVG + " Hubungi Kami</a></div>" +
+      "</div></section>";
+  };
+
   PAGES.kebijakan = function (app) {
     var K = D.kebijakan || {}, list = K.bagian || [];
     setMeta("Kebijakan & Ketentuan", "Kebijakan privasi, syarat & ketentuan, refund, iklan, dan penggunaan produk digital " + S.singkatan + ".");

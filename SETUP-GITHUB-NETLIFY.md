@@ -166,10 +166,11 @@ Repo → **Settings → Secrets and variables → Actions**:
 | Secrets | `FTP_SERVER` | `ftp.ssmja.com` |
 | Secrets | `FTP_USERNAME` | `deploy@ssmja.com` |
 | Secrets | `FTP_PASSWORD` | password akun FTP |
-| Variables (opsional) | `FTP_SERVER_DIR` | `./` jika akun FTP langsung masuk ke public_html; default `./public_html/` |
 | Variables (opsional) | `FTP_PROTOCOL` | `ftp` jika hosting tidak mendukung FTPS; default `ftps` |
+| Variables (opsional) | `FTP_PORT` | isi jika port FTP bukan 21 |
+| Variables (opsional) | `FTP_SERVER_DIR` | `public_html/` hanya jika memakai akun FTP utama; default `./` (akun FTP dengan Directory = public_html) |
 
-> **Penting soal folder:** jika saat membuat akun FTP Anda mengisi Directory = `public_html`, akun itu langsung "masuk" ke public_html. Dalam hal ini **wajib** set variable `FTP_SERVER_DIR` = `./`. Kalau tidak, file akan ter-upload ke `public_html/public_html/`.
+Panduan langkah demi langkah yang lebih lengkap ada di `PANDUAN-DEPLOY.txt`.
 
 ## 4. Jalankan upload pertama
 Repo → **Actions → Upload ke Hosting → Run workflow**. Upload pertama mengirim semua file, berikutnya hanya file yang berubah.
@@ -184,6 +185,6 @@ Buka `https://ssmja.com/admin` → **Login with GitHub**. Pastikan GitHub OAuth 
 | `Secret FTP_SERVER belum diisi` | Isi secrets di langkah 3 |
 | Timeout / connection refused | Ganti `FTP_PROTOCOL` = `ftp`. Beberapa hosting memblokir koneksi FTP dari luar negeri (server GitHub), jadi minta CS hosting membuka akses FTP |
 | 530 Login incorrect | Username/password FTP salah; username biasanya lengkap `nama@ssmja.com` |
-| File masuk folder yang salah | Atur `FTP_SERVER_DIR` |
+| File masuk folder yang salah | Atur `FTP_SERVER_DIR` (lihat tabel di atas) |
 
 Catatan: hosting memakai `.htaccess` (HTTPS paksa, cache, noindex untuk /admin). Netlify memakai `netlify.toml`. Keduanya ikut di repo.
