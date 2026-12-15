@@ -19,8 +19,8 @@
   "kontak": {
     "whatsapp": "6281233359094",
     "whatsappTampil": "0812-3335-9094",
-    "email": "[ISI EMAIL BISNIS]",
-    "alamat": "",
+    "email": "admin@ssmja.com",
+    "alamat": "Jl. Pucung No. 12, Pudakpayung, Banyumanik, Semarang",
     "jamOperasional": "Senin – Sabtu, 09.00 – 17.00 WIB",
     "sosmed": {
       "instagram": "",
@@ -33,9 +33,9 @@
   "pembayaran": {
     "rekening": [
       {
-        "bank": "[ISI NAMA BANK]",
-        "nomor": "[ISI NOMOR REKENING]",
-        "atasNama": "[ISI NAMA PEMILIK REKENING]"
+        "bank": "BCA",
+        "nomor": "2221409029",
+        "atasNama": "MOHAMAD HERRY MUJOKO"
       }
     ],
     "pakaiKodeUnik": true,

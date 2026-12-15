@@ -648,7 +648,10 @@
         return (!cat || x.kategori === cat) && (!q || (x.judul + " " + x.ringkas).toLowerCase().indexOf(q) > -1);
       });
       var el = $("#plist");
-      el.innerHTML = list.length ? list.map(productCard).join("") : '<div class="empty" style="grid-column:1/-1">Belum ada eBook yang cocok.</div>';
+      el.innerHTML = list.length ? list.map(productCard).join("") : (PRODUK.length
+        ? '<div class="empty" style="grid-column:1/-1">Belum ada eBook yang cocok.</div>'
+        : '<div class="empty" style="grid-column:1/-1"><h3>Katalog eBook Segera Hadir</h3><p>eBook bisnis, UMKM, dan pengembangan diri sedang kami siapkan.</p>' +
+          '<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="' + waLink("Halo SSMJA, saya ingin dikabari saat eBook tersedia.") + '">' + WA_SVG + " Kabari Saya via WhatsApp</a></div>");
       bindProductButtons(el);
     }
     $all("[data-cat]", app).forEach(function (b) {

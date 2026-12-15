@@ -4,7 +4,7 @@
       "populer": false,
       "nama": "Starter Ads",
       "harga": null,
-      "durasi": "[ISI durasi, mis. 7 hari]",
+      "durasi": "7 hari",
       "fasilitas": [
         "1 banner sidebar",
         "Tayang di halaman Artikel & eBook",
@@ -15,7 +15,7 @@
       "populer": true,
       "nama": "Business Ads",
       "harga": null,
-      "durasi": "[ISI durasi]",
+      "durasi": "30 hari",
       "fasilitas": [
         "Banner leaderboard Beranda",
         "Banner sidebar",
@@ -26,7 +26,7 @@
       "populer": false,
       "nama": "Premium Ads",
       "harga": null,
-      "durasi": "[ISI durasi]",
+      "durasi": "30 hari",
       "fasilitas": [
         "Semua slot banner",
         "Kartu Mitra UMKM Rekomendasi",

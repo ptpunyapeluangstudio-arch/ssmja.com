@@ -12,7 +12,7 @@
   "produk": [
     {
       "id": "contoh-ebook-umkm",
-      "tampil": true,
+      "tampil": false,
       "contoh": true,
       "unggulan": true,
       "judul": "[CONTOH] Panduan Naik Kelas UMKM",
@@ -40,7 +40,7 @@
     },
     {
       "id": "contoh-ebook-mindset",
-      "tampil": true,
+      "tampil": false,
       "contoh": true,
       "unggulan": true,
       "judul": "[CONTOH] Mindset Entrepreneur",
@@ -67,7 +67,7 @@
     },
     {
       "id": "contoh-ebook-produktif",
-      "tampil": true,
+      "tampil": false,
       "contoh": true,
       "unggulan": true,
       "judul": "[CONTOH] Produktif & Terarah",
