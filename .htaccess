@@ -1,0 +1,37 @@
+# =====================================================================
+#  Pengaturan server Apache (hosting cPanel). Diabaikan oleh Netlify.
+# =====================================================================
+
+# Paksa HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Jenis file
+AddType application/json .json
+AddType text/yaml .yml
+AddDefaultCharset UTF-8
+
+# Jangan tampilkan daftar isi folder
+Options -Indexes
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Konten dari dashboard selalu versi terbaru
+  <FilesMatch "\.(json|yml)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # Gambar, CSS, JS boleh di-cache 7 hari
+  <FilesMatch "\.(jpg|jpeg|png|webp|gif|svg|css|js)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+# Sembunyikan file catatan proyek & status upload
+<FilesMatch "^(\.ftp-deploy-sync-state\.json|.*\.md)$">
+  Require all denied
+</FilesMatch>

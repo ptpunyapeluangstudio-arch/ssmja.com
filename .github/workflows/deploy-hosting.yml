@@ -1,0 +1,59 @@
+# =====================================================================
+#  Upload otomatis ke hosting (cPanel) via FTP
+#  Berjalan setiap ada perubahan di branch main, termasuk simpanan dari
+#  dashboard /admin. Hanya file yang berubah yang di-upload.
+#
+#  Isi di GitHub: Settings → Secrets and variables → Actions
+#   Secrets (wajib):  FTP_SERVER    contoh: ftp.ssmja.com
+#                     FTP_USERNAME  contoh: deploy@ssmja.com
+#                     FTP_PASSWORD
+#   Variables (opsional):
+#                     FTP_SERVER_DIR  default: ./public_html/
+#                     FTP_PROTOCOL    default: ftps  (ganti "ftp" jika gagal)
+# =====================================================================
+name: Upload ke Hosting
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+concurrency:
+  group: deploy-hosting
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cek pengaturan FTP
+        id: check
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        run: |
+          if [ -z "$FTP_SERVER" ]; then
+            echo "::warning::Secret FTP_SERVER belum diisi. Upload ke hosting dilewati."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Ambil kode
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/checkout@v4
+
+      - name: Upload via FTP
+        if: steps.check.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          server-dir: ${{ vars.FTP_SERVER_DIR || './public_html/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            netlify.toml
+            *.md

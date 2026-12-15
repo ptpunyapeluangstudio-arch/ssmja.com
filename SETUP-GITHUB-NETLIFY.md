@@ -137,3 +137,53 @@ ssmja-website/
 - **Riwayat:** setiap simpanan menjadi commit `Admin: perbarui ...`. Untuk rollback, gunakan revert di GitHub atau *Deploys → Publish deploy* lama di Netlify.
 - **Batas gratis Netlify:** kuota build & bandwidth paket gratis cukup untuk situs profil/toko kecil. Cek dashboard Netlify secara berkala.
 - **Alternatif login tanpa akun GitHub:** Decap CMS punya opsi lain (mis. Git Gateway, atau fitur login baru di rilis terbaru). Statusnya sering berubah, jadi periksa dokumentasi Decap/Netlify terkini sebelum memakainya.
+
+---
+
+# Opsi: Website di Hosting cPanel (ssmja.com) + Dashboard Tetap Aktif
+
+```
+Klien edit di ssmja.com/admin → Publish → commit ke GitHub
+   → GitHub Action "Upload ke Hosting" → FTP ke public_html → ssmja.com berubah (±1–2 menit)
+```
+
+Netlify (`ssmja-com.netlify.app`) tetap dipakai **hanya untuk login dashboard** (GitHub OAuth). Ini diatur lewat `site_domain` di `admin/config.yml`. Jangan hapus situs Netlify-nya.
+
+## 1. Arahkan domain ke hosting
+Domain `ssmja.com` harus mengarah ke hosting cPanel (A record `@` dan `www` ke IP hosting). Biasanya ini sudah otomatis jika domain dibeli bersama hosting.
+Aktifkan SSL: cPanel → **SSL/TLS Status** → **Run AutoSSL**.
+
+## 2. Buat akun FTP khusus
+cPanel → **FTP Accounts** → buat akun, misalnya `deploy@ssmja.com`:
+- Directory: `public_html` (atau folder domain ssmja.com)
+- Catat: **server FTP** (biasanya `ftp.ssmja.com` atau IP server), **username**, **password**
+
+## 3. Simpan data FTP di GitHub (bukan di chat / file)
+Repo → **Settings → Secrets and variables → Actions**:
+
+| Tab | Nama | Isi |
+|---|---|---|
+| Secrets | `FTP_SERVER` | `ftp.ssmja.com` |
+| Secrets | `FTP_USERNAME` | `deploy@ssmja.com` |
+| Secrets | `FTP_PASSWORD` | password akun FTP |
+| Variables (opsional) | `FTP_SERVER_DIR` | `./` jika akun FTP langsung masuk ke public_html; default `./public_html/` |
+| Variables (opsional) | `FTP_PROTOCOL` | `ftp` jika hosting tidak mendukung FTPS; default `ftps` |
+
+> **Penting soal folder:** jika saat membuat akun FTP Anda mengisi Directory = `public_html`, akun itu langsung "masuk" ke public_html. Dalam hal ini **wajib** set variable `FTP_SERVER_DIR` = `./`. Kalau tidak, file akan ter-upload ke `public_html/public_html/`.
+
+## 4. Jalankan upload pertama
+Repo → **Actions → Upload ke Hosting → Run workflow**. Upload pertama mengirim semua file, berikutnya hanya file yang berubah.
+Jika ada file lama di `public_html` (mis. `index.php` atau halaman default hosting), hapus dulu, karena bisa menimpa `index.html`.
+
+## 5. Login dashboard dari ssmja.com
+Buka `https://ssmja.com/admin` → **Login with GitHub**. Pastikan GitHub OAuth provider sudah terpasang di situs Netlify `ssmja-com` (lihat Langkah 4 di atas).
+
+## Kalau upload gagal
+| Pesan di tab Actions | Solusi |
+|---|---|
+| `Secret FTP_SERVER belum diisi` | Isi secrets di langkah 3 |
+| Timeout / connection refused | Ganti `FTP_PROTOCOL` = `ftp`. Beberapa hosting memblokir koneksi FTP dari luar negeri (server GitHub), jadi minta CS hosting membuka akses FTP |
+| 530 Login incorrect | Username/password FTP salah; username biasanya lengkap `nama@ssmja.com` |
+| File masuk folder yang salah | Atur `FTP_SERVER_DIR` |
+
+Catatan: hosting memakai `.htaccess` (HTTPS paksa, cache, noindex untuk /admin). Netlify memakai `netlify.toml`. Keduanya ikut di repo.

@@ -7,6 +7,9 @@ backend:
   name: github
   repo: ptpunyapeluangstudio-arch/ssmja.com
   branch: main
+  # Login GitHub diproses lewat Netlify (situs ssmja-com.netlify.app),
+  # sehingga dashboard tetap bisa login walau website di-hosting di cPanel.
+  site_domain: ssmja-com.netlify.app
   commit_messages:
     update: "Admin: perbarui {{collection}} / {{slug}}"
     uploadMedia: "Admin: unggah {{path}}"
