@@ -227,7 +227,7 @@
     el.className = "site-header";
     el.innerHTML =
       '<div class="wrap header-inner">' +
-        '<a class="brand" href="index.html" aria-label="Beranda ' + esc(S.namaBrand) + '"><img src="' + esc(S.logo) + '" alt="Logo ' + esc(S.singkatan) + '" width="97" height="44">' +
+        '<a class="brand" href="index.html" aria-label="Beranda ' + esc(S.namaBrand) + '"><img src="' + esc(S.logo) + '" alt="Logo ' + esc(S.singkatan) + '" width="123" height="44">' +
           '<span class="brand-text"><b>SALAM SUKSESMULIA</b><span>JAYA ABADI</span></span></a>' +
         '<nav class="nav" id="nav">' + nav + "</nav>" +
         '<div class="header-actions">' +

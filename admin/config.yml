@@ -20,7 +20,7 @@ local_backend: true
 
 site_url: https://ssmja.com
 display_url: https://ssmja.com
-logo_url: /assets/img/logo-ssm.jpg
+logo_url: /assets/img/logo-ssmja-mark.png
 
 # Gambar & file yang diunggah lewat dashboard disimpan di sini
 media_folder: assets/img/uploads
