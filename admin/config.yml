@@ -91,6 +91,8 @@ collections:
               - { label: "Pakai kode unik 3 digit", name: pakaiKodeUnik, widget: boolean, default: true, hint: "Menambah 3 digit acak ke total agar transfer mudah dicocokkan" }
               - { label: "Batas waktu pembayaran (jam)", name: batasBayarJam, widget: number, value_type: int, min: 1, default: 24 }
               - { label: "Awalan nomor pesanan", name: awalanPesanan, widget: string, default: "SSM" }
+              - { label: "Aktifkan pembayaran Mayar", name: mayarAktif, widget: boolean, default: true, hint: "Jika aktif, eBook yang punya Link pembayaran Mayar langsung dibayar lewat Mayar (QRIS, VA, e-wallet). Matikan untuk sementara kembali ke transfer manual." }
+              - { label: "Tetap tampilkan opsi transfer manual untuk eBook Mayar", name: transferManualCadangan, widget: boolean, default: false }
           - label: "Pesan WhatsApp otomatis"
             name: pesanWA
             widget: object
@@ -233,6 +235,12 @@ collections:
               - { label: "Kategori", name: kategori, widget: relation, collection: toko, file: produk, value_field: "kategori.*", search_fields: ["kategori.*"], display_fields: ["kategori.*"] }
               - { label: "Penulis", name: penulis, widget: string, default: "Abby Puttra Pratama" }
               - { label: "Sampul (rasio 3:4)", name: cover, widget: image, required: false, choose_url: false, hint: "Kosongkan untuk sampul otomatis" }
+              - label: "Link pembayaran Mayar"
+                name: mayarLink
+                widget: string
+                required: false
+                hint: "Salin 'Link Pembayaran' produk E-Book dari dashboard Mayar, contoh: https://namatoko.myr.id/pl/nama-ebook. Kosongkan untuk memakai transfer manual. Harga di Mayar harus sama dengan harga di bawah."
+                pattern: ['^(https://.+)?$', "Harus diawali https://"]
               - { label: "Harga normal (Rp)", name: harga, widget: number, value_type: int, min: 0, hint: "Angka saja, tanpa titik. Contoh: 149000" }
               - { label: "Harga promo (Rp)", name: hargaPromo, widget: number, value_type: int, min: 0, required: false, hint: "Kosongkan jika tidak promo" }
               - { label: "Jumlah halaman", name: halaman, widget: number, value_type: int, min: 0, required: false }

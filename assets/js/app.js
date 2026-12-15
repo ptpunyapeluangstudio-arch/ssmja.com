@@ -125,6 +125,12 @@
     var bln = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
     return Number(p[2] || 1) + " " + bln[Number(p[1]) - 1] + " " + p[0];
   }
+  // Pembayaran otomatis Mayar: aktif jika produk punya link Mayar dan fitur tidak dimatikan
+  function mayarUrl(p) {
+    var u = p && String(p.mayarLink || "").trim();
+    return S.mayarAktif !== false && /^https:\/\//i.test(u) ? u : "";
+  }
+  function canManual(p) { return !mayarUrl(p) || S.transferManualCadangan === true; }
   function priceOf(p) { return p.hargaPromo != null && p.hargaPromo !== "" ? Number(p.hargaPromo) : Number(p.harga); }
   function track(name, params) { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); }
   function setMeta(title, desc) {
@@ -188,7 +194,7 @@
   function getCart() {
     try { var c = JSON.parse(localStorage.getItem(CART_KEY)) || []; }
     catch (e) { c = []; }
-    return c.filter(function (id) { return PRODUK.some(function (p) { return p.id === id; }); });
+    return c.filter(function (id) { return PRODUK.some(function (p) { return p.id === id && canManual(p); }); });
   }
   function saveCart(c) { localStorage.setItem(CART_KEY, JSON.stringify(c)); updateCartCount(); }
   function addToCart(id, silent) {
@@ -343,8 +349,10 @@
         '<div class="cat-tag">' + esc(p.kategori) + "</div>" +
         '<h3><a href="produk.html?id=' + encodeURIComponent(p.id) + '">' + esc(p.judul) + "</a></h3>" +
         '<p class="desc">' + esc(p.ringkas) + "</p>" + priceHTML(p) +
-        '<div class="btns"><button class="btn btn-gold btn-sm" data-buy="' + esc(p.id) + '">Beli Sekarang</button>' +
-        '<button class="btn btn-outline-dark btn-sm" data-add="' + esc(p.id) + '" aria-label="Tambah ke keranjang">' + icon("cart") + "</button></div>" +
+        '<div class="btns">' + (mayarUrl(p)
+          ? '<a class="btn btn-gold btn-sm" href="' + esc(mayarUrl(p)) + '" data-mayar="' + esc(p.id) + '">Beli Sekarang</a>'
+          : '<button class="btn btn-gold btn-sm" data-buy="' + esc(p.id) + '">Beli Sekarang</button>' +
+            '<button class="btn btn-outline-dark btn-sm" data-add="' + esc(p.id) + '" aria-label="Tambah ke keranjang">' + icon("cart") + "</button>") + "</div>" +
       "</div></article>";
   }
   function serviceCard(s) {
@@ -391,6 +399,12 @@
   function bindProductButtons(root) {
     $all("[data-add]", root).forEach(function (b) { b.addEventListener("click", function () { addToCart(b.getAttribute("data-add")); }); });
     $all("[data-buy]", root).forEach(function (b) { b.addEventListener("click", function () { addToCart(b.getAttribute("data-buy"), true); location.href = "checkout.html"; }); });
+    $all("[data-mayar]", root).forEach(function (a) {
+      a.addEventListener("click", function () {
+        var p = PRODUK.filter(function (x) { return x.id === a.getAttribute("data-mayar"); })[0];
+        track("begin_checkout", { item_id: a.getAttribute("data-mayar"), payment_type: "mayar", value: p ? priceOf(p) : 0, currency: "IDR" });
+      });
+    });
   }
 
   /* Formulir yang dikirim sebagai pesan WhatsApp.
@@ -665,9 +679,15 @@
             "<h1 style=\"font-size:clamp(1.7rem,3.4vw,2.4rem)\">" + esc(p.judul) + "</h1>" +
             '<div class="meta"><span>Penulis: ' + esc(p.penulis || S.namaTokoh) + "</span><span>Format: " + esc(p.format || "PDF") + "</span>" + (p.halaman ? "<span>" + esc(p.halaman) + " halaman</span>" : "") + "</div>" +
             priceHTML(p) +
-            '<div class="buy-box"><button class="btn btn-gold" data-buy="' + esc(p.id) + '">Beli Sekarang</button>' +
-              '<button class="btn btn-outline-dark" data-add="' + esc(p.id) + '">' + icon("cart") + " Tambah ke Keranjang</button>" + previewBtn + "</div>" +
-            '<div class="alert alert-info" style="margin-bottom:24px">Pembayaran via transfer bank. File eBook dikirim ke WhatsApp & email Anda setelah pembayaran diverifikasi admin.</div>' +
+            '<div class="buy-box">' + (mayarUrl(p)
+              ? '<a class="btn btn-gold" href="' + esc(mayarUrl(p)) + '" data-mayar="' + esc(p.id) + '">Beli Sekarang</a>'
+              : '<button class="btn btn-gold" data-buy="' + esc(p.id) + '">Beli Sekarang</button>' +
+                '<button class="btn btn-outline-dark" data-add="' + esc(p.id) + '">' + icon("cart") + " Tambah ke Keranjang</button>") +
+              previewBtn + "</div>" +
+            (mayarUrl(p)
+              ? '<div class="alert alert-info" style="margin-bottom:24px"><b>Pembayaran instan</b> via QRIS, Virtual Account, e-wallet, dan lainnya (diproses oleh Mayar). Setelah pembayaran berhasil, eBook <b>langsung bisa diunduh</b> dan tautannya dikirim ke email Anda.' +
+                  (canManual(p) ? ' Ingin transfer bank manual? <button class="link-arrow" style="background:none;border:0;padding:0;cursor:pointer;font-size:inherit" data-buy="' + esc(p.id) + '">Bayar via transfer manual →</button>' : "") + "</div>"
+              : '<div class="alert alert-info" style="margin-bottom:24px">Pembayaran via transfer bank. File eBook dikirim ke WhatsApp & email Anda setelah pembayaran diverifikasi admin.</div>') +
             '<div class="prose">' + markdown(p.deskripsi) + "</div>" +
             (p.poin && p.poin.length ? '<h3 style="margin-top:24px">Yang Akan Anda Pelajari</h3><ul class="checklist">' + p.poin.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" : "") +
             (p.daftarIsi && p.daftarIsi.length ? '<h3 style="margin-top:28px">Daftar Isi</h3><ol class="toc">' + p.daftarIsi.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>" : "") +

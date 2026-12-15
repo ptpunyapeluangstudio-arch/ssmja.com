@@ -2,11 +2,11 @@
   "faq": [
     {
       "pertanyaan": "Bagaimana cara membeli eBook?",
-      "jawaban": "Pilih eBook, isi data di halaman checkout, lalu transfer sesuai total yang tertera. Setelah itu tekan tombol Konfirmasi via WhatsApp dan kirim bukti transfer."
+      "jawaban": "Pilih eBook lalu klik Beli Sekarang. Anda dapat membayar instan via QRIS, Virtual Account, atau e-wallet melalui Mayar, dan eBook langsung bisa diunduh. Untuk eBook dengan pembayaran transfer manual, isi data di halaman checkout, transfer sesuai total, lalu konfirmasi via WhatsApp."
     },
     {
       "pertanyaan": "Kapan eBook saya terima?",
-      "jawaban": "Setelah admin memverifikasi dana masuk, tautan unduhan dikirim ke WhatsApp dan email Anda pada jam operasional."
+      "jawaban": "Pembayaran via Mayar: eBook langsung bisa diunduh setelah pembayaran berhasil, dan tautannya dikirim ke email Anda. Pembayaran transfer manual: tautan unduhan dikirim ke WhatsApp dan email setelah admin memverifikasi dana masuk pada jam operasional."
     },
     {
       "pertanyaan": "Apakah Diskusi Awal benar-benar gratis?",

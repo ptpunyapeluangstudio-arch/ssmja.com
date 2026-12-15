@@ -40,7 +40,9 @@
     ],
     "pakaiKodeUnik": true,
     "batasBayarJam": 24,
-    "awalanPesanan": "SSM"
+    "awalanPesanan": "SSM",
+    "mayarAktif": true,
+    "transferManualCadangan": false
   },
   "pesanWA": {
     "umum": "Halo SSMJA, saya ingin bertanya tentang layanan Anda.",

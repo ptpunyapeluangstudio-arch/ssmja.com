@@ -50,6 +50,26 @@ Semua isi website diubah lewat **Dashboard Admin** tanpa perlu memahami kode.
 
 > ⚠️ **Jangan unggah file eBook LENGKAP** ke dashboard, karena siapa pun bisa mengunduhnya. Simpan di Google Drive dan kirim tautannya ke pembeli setelah pembayaran diverifikasi.
 
+### Menghubungkan eBook ke Mayar (pembayaran otomatis)
+Dengan Mayar, pembeli membayar instan (QRIS, Virtual Account, e-wallet, minimarket) dan **eBook terkirim otomatis**, tanpa perlu cek mutasi rekening.
+
+**Sekali saja:** daftar di https://mayar.id, lengkapi verifikasi akun, lalu atur metode pembayaran di *Settings → Payment Methods*.
+
+**Untuk setiap eBook:**
+1. Di dashboard **Mayar**: *Product → Ebook*, isi nama, **harga (sama dengan di website)**, sampul, lalu **unggah file PDF lengkap** dan aktifkan *Downloadable*. Klik **Create E-Book**.
+2. Di halaman detail produk Mayar, salin **Link Pembayaran** (contoh `https://namatoko.myr.id/pl/nama-ebook`).
+3. Di dashboard **website** (`/admin`): 📚 eBook → buka eBook-nya → tempel di **Link pembayaran Mayar** → **Publish**.
+
+Tombol **Beli Sekarang** di website akan langsung membuka halaman bayar Mayar. Setelah lunas, pembeli bisa langsung mengunduh, dan link unduhan juga dikirim ke email pembeli oleh Mayar.
+
+- Jika **Link pembayaran Mayar** dikosongkan, eBook kembali memakai transfer manual.
+- Untuk mematikan Mayar sementara di semua eBook: ⚙️ Pengaturan Website → Pembayaran → matikan **Aktifkan pembayaran Mayar**.
+- Untuk tetap menawarkan transfer manual di samping Mayar: nyalakan **Tetap tampilkan opsi transfer manual**.
+- Biaya Mayar (admin fee + channel fee) dipotong per transaksi. Biaya ini bisa dibebankan ke pembeli lewat *Settings → Payment Methods* di Mayar.
+- Penjualan dan pencairan dana dipantau di dashboard Mayar.
+
+> Untuk eBook yang dijual lewat Mayar, file lengkap **boleh** diunggah ke Mayar karena Mayar yang melindungi dan mengirimkannya. Tetap **jangan** unggah file lengkap ke dashboard website.
+
 ### Menulis artikel
 📝 Artikel → Daftar Artikel → **Add artikel**. Gunakan tombol di atas kolom isi untuk **tebal**, *miring*, sub-judul, daftar, kutipan, tautan, dan gambar.
 - Isi **Tanggal terbit** dengan tanggal di masa depan agar artikel baru tampil pada tanggal tersebut.
@@ -70,7 +90,11 @@ Nomor WhatsApp ditulis format internasional: `6281233359094` (awali 62, tanpa + 
 ### Testimoni
 Isi hanya testimoni **asli**. Testimoni baru tampil setelah **"Sudah ada izin publikasi"** diaktifkan.
 
-## 5. Alur Pesanan eBook (Transfer Manual)
+## 5. Alur Pesanan eBook
+
+**eBook dengan Link Mayar (otomatis):** pembeli klik Beli Sekarang → bayar di Mayar → langsung unduh dan menerima email. Admin tidak perlu melakukan apa pun; cek penjualan di dashboard Mayar.
+
+**eBook tanpa Link Mayar (transfer manual):**
 
 1. Pembeli checkout dan mendapat **nomor pesanan** serta **total + kode unik 3 digit**.
 2. Pembeli transfer, lalu menekan **Konfirmasi via WhatsApp**. Pesan berisi nomor pesanan, produk, dan total masuk ke WhatsApp admin.
