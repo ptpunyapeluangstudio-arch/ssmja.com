@@ -28,13 +28,14 @@ Options -Indexes
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
 
-  # Konten dari dashboard selalu versi terbaru
-  <FilesMatch "\.(json|yml)$">
+  # Konten, halaman, CSS & JS: browser selalu cek versi terbaru
+  # (tetap cepat: jika file tidak berubah, server cukup membalas "304 Not Modified")
+  <FilesMatch "\.(json|yml|html|css|js)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
 
-  # Gambar, CSS, JS boleh di-cache 7 hari
-  <FilesMatch "\.(jpg|jpeg|png|webp|gif|svg|css|js)$">
+  # Gambar boleh di-cache 7 hari
+  <FilesMatch "\.(jpg|jpeg|png|webp|gif|svg)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
 </IfModule>
