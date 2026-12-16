@@ -543,7 +543,7 @@
     setMeta("Tentang " + S.namaTokoh + " & " + S.singkatan, T.ringkas);
     app.innerHTML =
       pageHero("Tentang", "Tentang Kami", esc(S.slogan)) +
-      '<section class="section"><div class="wrap split" style="grid-template-columns:.8fr 1.2fr">' +
+      '<section class="section"><div class="wrap split split-profile">' +
         '<div class="hero-photo" style="max-width:380px"><img src="' + esc(S.fotoTokoh) + '" alt="' + esc(S.namaTokoh) + '"></div>' +
         "<div>" +
           '<span class="eyebrow">Profil Personal</span><h2>' + esc(S.namaTokoh) + "</h2>" +
@@ -607,7 +607,7 @@
       document.body.setAttribute("data-wa", "konsultasi");
       app.innerHTML =
         pageHero('<a href="layanan.html">Layanan</a> / ' + esc(s.judul), esc(s.judul), esc(s.ringkas)) +
-        '<section class="section"><div class="wrap layout-sidebar" style="grid-template-columns:1fr 420px">' +
+        '<section class="section"><div class="wrap layout-sidebar layout-wide-side">' +
           "<div>" +
             '<div class="icon-box">' + icon(s.ikon) + "</div>" +
             '<div class="prose" style="font-size:1.1rem">' + markdown(s.deskripsi) + "</div>" +

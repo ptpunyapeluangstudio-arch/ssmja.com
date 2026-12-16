@@ -163,6 +163,7 @@ p { margin: 0 0 1em; }
 .pillar .icon-box { margin: 0 auto 14px; background: transparent; border: 2px solid var(--gold); color: var(--gold); }
 .pillar p { color: var(--muted); font-size: .93rem; margin: 0; }
 .split { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: center; }
+.split-profile { grid-template-columns: .8fr 1.2fr; }
 @media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 32px; } }
 
 /* ---------- Produk ---------- */
@@ -202,6 +203,7 @@ p { margin: 0 0 1em; }
 .search { flex: 1; min-width: 200px; max-width: 320px; margin-left: auto; }
 
 .layout-sidebar { display: grid; grid-template-columns: 1fr 300px; gap: 40px; align-items: start; }
+.layout-wide-side { grid-template-columns: 1fr 420px; }
 .sidebar { position: sticky; top: 96px; display: grid; gap: 24px; }
 @media (max-width: 960px) { .layout-sidebar { grid-template-columns: 1fr; } .sidebar { position: static; } }
 
